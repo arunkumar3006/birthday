@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 80" width="100%" height="100%">
+  <!-- White wireframe heart sunglasses matching Image 4 -->
+  <g fill="none" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.95">
+    <!-- Left Heart -->
+    <path d="M 45,22 C 34,8 14,14 14,35 C 14,56 45,72 45,72 C 45,72 76,56 76,35 C 76,14 56,8 45,22 Z"/>
+    <!-- Right Heart -->
+    <path d="M 115,22 C 104,8 84,14 84,35 C 84,56 115,72 115,72 C 115,72 146,56 146,35 C 146,14 126,8 115,22 Z"/>
+    <!-- Bridge -->
+    <path d="M 74,32 Q 80,27 86,32"/>
+    <!-- Temple stems -->
+    <line x1="16" y1="30" x2="2" y2="22"/>
+    <line x1="144" y1="30" x2="158" y2="22"/>
+  </g>
+</svg>

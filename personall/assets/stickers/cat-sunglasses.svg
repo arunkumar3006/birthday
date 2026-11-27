@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 240" width="100%" height="100%">
+  <defs>
+    <pattern id="cat-dots" width="6" height="6" patternUnits="userSpaceOnUse">
+      <circle cx="3" cy="3" r="1.8" fill="#333" />
+    </pattern>
+    <filter id="cat2-shadow" x="-10%" y="-10%" width="130%" height="130%">
+      <feDropShadow dx="3" dy="5" stdDeviation="3" flood-opacity="0.15"/>
+    </filter>
+  </defs>
+  <g filter="url(#cat2-shadow)">
+    <polygon points="50,110 30,50 80,85" fill="#fff" stroke="#111" stroke-width="4"/>
+    <polygon points="50,105 38,62 74,88" fill="#ffb6c1"/>
+    <polygon points="150,110 170,50 120,85" fill="#fff" stroke="#111" stroke-width="4"/>
+    <polygon points="150,105 162,62 126,88" fill="#ffb6c1"/>
+    
+    <ellipse cx="100" cy="140" rx="70" ry="60" fill="#fafafa" stroke="#111" stroke-width="4"/>
+    <ellipse cx="100" cy="140" rx="66" ry="56" fill="url(#cat-dots)" opacity="0.2"/>
+    
+    <polygon points="100,10 65,95 135,95" fill="#ff7675" stroke="#111" stroke-width="3.5"/>
+    <circle cx="100" cy="45" r="5" fill="#ffeaa7"/>
+    <circle cx="85" cy="70" r="5" fill="#ffeaa7"/>
+    <circle cx="115" cy="75" r="5" fill="#ffeaa7"/>
+    <ellipse cx="100" cy="95" rx="38" ry="7" fill="#ffeaa7" stroke="#111" stroke-width="2.5"/>
+    <circle cx="100" cy="10" r="9" fill="#ffeaa7" stroke="#111" stroke-width="2.5"/>
+    
+    <g transform="translate(0, 10)">
+      <rect x="45" y="115" width="48" height="28" rx="8" fill="#f1c40f" stroke="#111" stroke-width="3.5"/>
+      <rect x="50" y="119" width="38" height="20" rx="4" fill="#2d3436"/>
+      <line x1="54" y1="124" x2="64" y2="134" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+      
+      <rect x="107" y="115" width="48" height="28" rx="8" fill="#f1c40f" stroke="#111" stroke-width="3.5"/>
+      <rect x="112" y="119" width="38" height="20" rx="4" fill="#2d3436"/>
+      <line x1="116" y1="124" x2="126" y2="134" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+      
+      <path d="M 93,128 Q 100,123 107,128" fill="none" stroke="#f1c40f" stroke-width="6" stroke-linecap="round"/>
+      <path d="M 93,128 Q 100,123 107,128" fill="none" stroke="#111" stroke-width="2" stroke-linecap="round"/>
+    </g>
+
+    <polygon points="96,165 104,165 100,170" fill="#e75480"/>
+    <path d="M 94,171 Q 100,177 100,171 Q 100,177 106,171" fill="none" stroke="#111" stroke-width="2.5" stroke-linecap="round"/>
+    
+    <line x1="42" y1="160" x2="15" y2="155" stroke="#111" stroke-width="2.5" stroke-linecap="round"/>
+    <line x1="45" y1="170" x2="18" y2="173" stroke="#111" stroke-width="2.5" stroke-linecap="round"/>
+    <line x1="158" y1="160" x2="185" y2="155" stroke="#111" stroke-width="2.5" stroke-linecap="round"/>
+    <line x1="155" y1="170" x2="182" y2="173" stroke="#111" stroke-width="2.5" stroke-linecap="round"/>
+  </g>
+</svg>

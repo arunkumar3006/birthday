@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 220" width="100%" height="100%">
+  <defs>
+    <filter id="soft-shadow" x="-10%" y="-10%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="6" stdDeviation="6" flood-opacity="0.15"/>
+    </filter>
+  </defs>
+  <g filter="url(#soft-shadow)">
+    <!-- BUBU (Brown Bear on the left) -->
+    <g id="bubu-bear">
+      <!-- Ears -->
+      <circle cx="85" cy="55" r="22" fill="#d99f6b" stroke="#3d2b1f" stroke-width="4"/>
+      <circle cx="85" cy="55" r="12" fill="#b87b4b"/>
+      <circle cx="175" cy="55" r="22" fill="#d99f6b" stroke="#3d2b1f" stroke-width="4"/>
+      <circle cx="175" cy="55" r="12" fill="#b87b4b"/>
+      
+      <!-- Body -->
+      <ellipse cx="130" cy="180" rx="60" ry="35" fill="#d99f6b" stroke="#3d2b1f" stroke-width="4"/>
+      
+      <!-- Head -->
+      <ellipse cx="130" cy="115" rx="68" ry="58" fill="#d99f6b" stroke="#3d2b1f" stroke-width="4.5"/>
+      
+      <!-- Big Golden Yellow Blush Cheeks -->
+      <circle cx="88" cy="130" r="16" fill="#fcd34d" opacity="0.9"/>
+      <circle cx="172" cy="130" r="16" fill="#fcd34d" opacity="0.9"/>
+      
+      <!-- Eyes: cute curved happy squint / dots -->
+      <ellipse cx="108" cy="115" rx="4.5" ry="6" fill="#3d2b1f"/>
+      <ellipse cx="152" cy="115" rx="4.5" ry="6" fill="#3d2b1f"/>
+      
+      <!-- Cute Cat/Bear Mouth :3 -->
+      <path d="M 124,124 Q 130,129 130,125 Q 130,129 136,124" fill="none" stroke="#3d2b1f" stroke-width="3" stroke-linecap="round"/>
+    </g>
+
+    <!-- DUDU (White Panda on the right poking Bubu's cheek) -->
+    <g id="dudu-panda">
+      <!-- Ears -->
+      <circle cx="215" cy="55" r="20" fill="#3d2b1f"/>
+      <circle cx="295" cy="55" r="20" fill="#3d2b1f"/>
+      
+      <!-- Body -->
+      <ellipse cx="255" cy="180" rx="55" ry="35" fill="#ffffff" stroke="#3d2b1f" stroke-width="4"/>
+      
+      <!-- Head -->
+      <ellipse cx="255" cy="118" rx="64" ry="54" fill="#ffffff" stroke="#3d2b1f" stroke-width="4.5"/>
+      
+      <!-- Soft Pink Blush -->
+      <circle cx="218" cy="132" r="14" fill="#fca5a5" opacity="0.75"/>
+      <circle cx="292" cy="132" r="14" fill="#fca5a5" opacity="0.75"/>
+      
+      <!-- Fierce/Cute Chibi Eyes >.< -->
+      <path d="M 230,115 L 242,120" stroke="#3d2b1f" stroke-width="3.5" stroke-linecap="round"/>
+      <path d="M 270,120 L 282,115" stroke="#3d2b1f" stroke-width="3.5" stroke-linecap="round"/>
+      
+      <!-- Mouth :3 -->
+      <path d="M 251,126 Q 256,130 256,127 Q 256,130 261,126" fill="none" stroke="#3d2b1f" stroke-width="2.8" stroke-linecap="round"/>
+      
+      <!-- Arm reaching over and poking Bubu's cheek! -->
+      <path d="M 220,150 Q 185,140 174,136" fill="none" stroke="#ffffff" stroke-width="16" stroke-linecap="round"/>
+      <path d="M 220,150 Q 185,140 174,136" fill="none" stroke="#3d2b1f" stroke-width="4" stroke-linecap="round"/>
+      <circle cx="174" cy="136" r="9" fill="#ffffff" stroke="#3d2b1f" stroke-width="3"/>
+    </g>
+  </g>
+</svg>

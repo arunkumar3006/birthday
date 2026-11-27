@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 300" width="100%" height="100%">
+  <defs>
+    <pattern id="green-dots" width="12" height="12" patternUnits="userSpaceOnUse">
+      <circle cx="6" cy="6" r="2.5" fill="#ffffff" opacity="0.75"/>
+    </pattern>
+    <pattern id="orange-stripes" width="10" height="10" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="0" x2="0" y2="10" stroke="#ffffff" stroke-width="3.5" opacity="0.65"/>
+    </pattern>
+    <filter id="balloon-shadow" x="-10%" y="-10%" width="130%" height="130%">
+      <feDropShadow dx="3" dy="5" stdDeviation="4" flood-opacity="0.15"/>
+    </filter>
+  </defs>
+  
+  <g filter="url(#balloon-shadow)">
+    <path d="M 70,110 Q 90,180 115,240" fill="none" stroke="#555" stroke-width="2" stroke-dasharray="3 3"/>
+    <path d="M 145,95 Q 130,170 115,240" fill="none" stroke="#555" stroke-width="2" stroke-dasharray="3 3"/>
+    <path d="M 110,135 Q 112,185 115,240" fill="none" stroke="#555" stroke-width="2" stroke-dasharray="3 3"/>
+    
+    <!-- Balloon 1: Green with white polka dots -->
+    <g transform="translate(25, 20)">
+      <ellipse cx="45" cy="60" rx="38" ry="46" fill="#52b788" stroke="#111" stroke-width="3"/>
+      <ellipse cx="45" cy="60" rx="38" ry="46" fill="url(#green-dots)"/>
+      <polygon points="42,106 48,106 45,112" fill="#52b788" stroke="#111" stroke-width="2"/>
+      <ellipse cx="32" cy="42" rx="6" ry="12" transform="rotate(-25 32 42)" fill="#fff" opacity="0.6"/>
+    </g>
+
+    <!-- Balloon 2: Blue with wavy pattern -->
+    <g transform="translate(95, 5)">
+      <ellipse cx="48" cy="62" rx="40" ry="48" fill="#6c5ce7" stroke="#111" stroke-width="3"/>
+      <path d="M 15,45 Q 32,35 48,45 T 81,45 M 12,65 Q 32,55 48,65 T 84,65 M 16,85 Q 32,75 48,85 T 80,85" fill="none" stroke="#a29bfe" stroke-width="4" stroke-linecap="round"/>
+      <polygon points="45,110 51,110 48,116" fill="#6c5ce7" stroke="#111" stroke-width="2"/>
+      <ellipse cx="35" cy="40" rx="6" ry="12" transform="rotate(-20 35 40)" fill="#fff" opacity="0.55"/>
+    </g>
+
+    <!-- Balloon 3: Orange with stripes -->
+    <g transform="translate(65, 45)">
+      <ellipse cx="45" cy="58" rx="36" ry="44" fill="#ff9f43" stroke="#111" stroke-width="3"/>
+      <ellipse cx="45" cy="58" rx="36" ry="44" fill="url(#orange-stripes)"/>
+      <polygon points="42,102 48,102 45,108" fill="#ff9f43" stroke="#111" stroke-width="2"/>
+      <ellipse cx="32" cy="40" rx="5" ry="10" transform="rotate(-20 32 40)" fill="#fff" opacity="0.6"/>
+    </g>
+    
+    <!-- Halftone Hand Holding Strings -->
+    <g transform="translate(85, 230)">
+      <ellipse cx="30" cy="35" rx="20" ry="22" fill="#fceade" stroke="#111" stroke-width="3"/>
+      <rect x="15" y="22" width="12" height="24" rx="6" fill="#fceade" stroke="#111" stroke-width="2.5" transform="rotate(-15 15 22)"/>
+      <rect x="26" y="16" width="11" height="28" rx="5.5" fill="#fceade" stroke="#111" stroke-width="2.5"/>
+      <rect x="37" y="20" width="11" height="26" rx="5.5" fill="#fceade" stroke="#111" stroke-width="2.5"/>
+      <path d="M 10,48 L 50,48 L 55,68 L 5,68 Z" fill="#e84393" stroke="#111" stroke-width="3"/>
+    </g>
+  </g>
+</svg>

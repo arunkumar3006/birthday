@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>Happy Birthday! 🎂✨</title>
+  <meta name="description" content="A magical interactive birthday scrapbook card">
+  <meta name="theme-color" content="#2e1065">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Outer Viewport -->
+  <div id="app-viewport">
+    
+    <!-- Mobile Stage -->
+    <main id="mobile-stage" role="main">
+
+      <!-- Background Sparkles & Confetti Canvases -->
+      <canvas id="sparkles-canvas"></canvas>
+      <canvas id="confetti-canvas"></canvas>
+
+      <!-- Persistent Audio Toggle Button -->
+      <button id="audio-toggle-btn" aria-label="Toggle background music" title="Toggle Music">
+        <svg class="music-icon" viewBox="0 0 24 24">
+          <path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/>
+        </svg>
+      </button>
+
+      <!-- Audio Element (points to config) -->
+      <audio id="bg-audio" preload="auto" loop></audio>
+
+      <!-- =================================================================
+           SCREEN 1: UNLOCK SCREEN
+           ================================================================= -->
+      <section id="screen-unlock" class="screen bg-unlock-pink active" data-screen="1">
+        <!-- 3 Interactive Chibi Couple Stickers in the Corners -->
+        <div class="unlock-corner-sticker corner-sticker-tl" data-say="you & me! 💖" title="Tap me! 💖">
+          <div class="corner-bubble">you & me! 💖</div>
+          <img id="cfg-unlock-cat" src="assets/stickers/couple-chibi.png" alt="Cute Couple">
+        </div>
+        <div class="unlock-corner-sticker corner-sticker-bl" data-say="mwah! 😘💕" title="Tap me! 😘">
+          <div class="corner-bubble">mwah! 😘💕</div>
+          <img src="assets/stickers/couple-hug.png" alt="Couple Hug">
+        </div>
+        <div class="unlock-corner-sticker corner-sticker-br" data-say="headpats! 🥰✨" title="Tap me! 🥰">
+          <div class="corner-bubble">headpats! 🥰✨</div>
+          <img src="assets/stickers/couple-pat.png" alt="Couple Headpat">
+        </div>
+
+        <div class="unlock-duo-wrapper">
+          <div class="scalloped-frame" id="scalloped-photo-box" title="Our special memory ❤️">
+            <img id="cfg-unlock-photo" src="assets/photos/unlock-anu.jpg?v=2" alt="Anu">
+          </div>
+        </div>
+
+        <div class="keypad-card" id="keypad-card">
+          <!-- 4 Square Passcode Slots -->
+          <div class="passcode-slots-row" id="pin-display" aria-label="Passcode entry">
+            <div class="passcode-slot" data-index="0"></div>
+            <div class="passcode-slot" data-index="1"></div>
+            <div class="passcode-slot" data-index="2"></div>
+            <div class="passcode-slot" data-index="3"></div>
+          </div>
+
+          <!-- Phone-lock dial keypad -->
+          <div class="keypad-grid" role="group" aria-label="Numeric Keypad">
+            <button class="key-btn" data-key="1"><span class="key-label">1</span></button>
+            <button class="key-btn" data-key="2"><span class="key-label">2</span></button>
+            <button class="key-btn" data-key="3"><span class="key-label">3</span></button>
+            <button class="key-btn" data-key="4"><span class="key-label">4</span></button>
+            <button class="key-btn" data-key="5"><span class="key-label">5</span></button>
+            <button class="key-btn" data-key="6"><span class="key-label">6</span></button>
+            <button class="key-btn" data-key="7"><span class="key-label">7</span></button>
+            <button class="key-btn" data-key="8"><span class="key-label">8</span></button>
+            <button class="key-btn" data-key="9"><span class="key-label">9</span></button>
+            <button class="key-btn key-action" data-action="clear" aria-label="Clear"><span class="key-label">C</span></button>
+            <button class="key-btn" data-key="0"><span class="key-label">0</span></button>
+            <button class="key-btn key-action" data-action="delete" aria-label="Delete">
+              <svg class="key-icon-svg" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 4H8l-7 8 7 8h13a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2z"/>
+                <line x1="18" y1="9" x2="12" y2="15"/>
+                <line x1="12" y1="9" x2="18" y2="15"/>
+              </svg>
+            </button>
+          </div>
+
+          <div class="unlock-feedback" id="unlock-feedback"></div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           SCREEN 2: "SURPRISE?" SCREEN (Blush Pink Gift Theme)
+           ================================================================= -->
+      <section id="screen-surprise" class="screen bg-blush-hearts" data-screen="2">
+        <!-- Hanging Hearts Garland in Top-Left -->
+        <svg class="hanging-hearts-garland" viewBox="0 0 160 140" fill="none" aria-hidden="true">
+          <line x1="22" y1="0" x2="22" y2="55" stroke="#f472b6" stroke-width="1.5"/>
+          <path d="M22 68 C14 60 8 54 12 48 C15 44 20 46 22 50 C24 46 29 44 32 48 C36 54 30 60 22 68Z" fill="#fb7185"/>
+          <line x1="52" y1="0" x2="52" y2="95" stroke="#f472b6" stroke-width="1.5"/>
+          <path d="M52 108 C44 100 38 94 42 88 C45 84 50 86 52 90 C54 86 59 84 62 88 C66 94 60 100 52 108Z" fill="#f472b6"/>
+          <line x1="86" y1="0" x2="86" y2="42" stroke="#f9a8d4" stroke-width="1.5"/>
+          <path d="M86 54 C79 47 74 42 77 37 C80 33 84 35 86 38 C88 35 92 33 95 37 C98 42 93 47 86 54Z" fill="#fda4af"/>
+          <line x1="118" y1="0" x2="118" y2="74" stroke="#f472b6" stroke-width="1.5"/>
+          <path d="M118 86 C111 79 106 74 109 69 C112 65 116 67 118 70 C120 67 124 65 127 69 C130 74 125 79 118 86Z" fill="#fb7185"/>
+        </svg>
+
+        <div class="surprise-blush-center">
+          <div class="cat-peeking-container" id="cat-tulips-wrap" title="Tap me! 🌷">
+            <div class="cat-tulips-bubble" id="cat-tulips-bubble">for u! 🌷💕</div>
+            <img id="cfg-surprise-cat" class="cat-peeking-img cat-tulips-img" src="assets/stickers/cat-tulips.png" alt="Cute Cat with Tulips">
+          </div>
+
+          <p class="surprise-sub-label">Hey beautiful</p>
+
+          <h2 class="surprise-question" id="cfg-surprise-question">
+            Do you want to see your gift?
+          </h2>
+
+          <div class="surprise-btn-group">
+            <button class="pill-btn pill-btn-yes" id="btn-surprise-yes">YES PLEASE</button>
+            <button class="pill-btn pill-btn-no" id="btn-surprise-no">NO THANKS</button>
+          </div>
+        </div>
+
+        <!-- Angry Bubu & Dudu Mini Modal (Screen 2: Image 10) -->
+        <div class="mini-modal-overlay" id="angry-modal">
+          <div class="angry-modal-card">
+            <h3 class="angry-modal-title" id="cfg-angry-title">How dare you click NO !</h3>
+            
+            <button class="pill-btn try-again-btn" id="btn-try-again">
+              <span id="cfg-try-again-text">TRY AGAIN</span>
+              <img src="assets/stickers/pixel-cursor.svg" class="pixel-cursor-icon" alt="cursor">
+            </button>
+
+            <!-- Big Interactive Cat with Gun -->
+            <div class="cat-gun-stage" id="cat-gun-trigger" title="Tap to fire! 🔫💥">
+              <div class="gun-muzzle-flash" id="gun-muzzle-flash">💥</div>
+              <div class="gun-speech-bubble" id="gun-speech-bubble">PEW! SAY YES! 🔫</div>
+              <img id="cfg-angry-duo" class="cat-gun-img" src="assets/stickers/cat-gun.png" alt="Cute Cat with Gun">
+              <div class="gun-tap-hint">tap me to fire! 💥</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="screen-nav-bar">
+          <button class="nav-link prev-link" data-goto="1">← back</button>
+          <button class="nav-link next-link" data-goto="3">next →</button>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           SCREEN 3: HAPPY BIRTHDAY SCREEN
+           ================================================================= -->
+      <section id="screen-birthday" class="screen bg-birthday-watercolor" data-screen="3">
+        <!-- Red Bunting across the top -->
+        <img id="cfg-bunting" class="bunting-banner" src="assets/stickers/bunting.svg" alt="Bunting Banner">
+
+        <div class="birthday-stage-scene">
+          <!-- 3 Balloons with Halftone Hand (Tap to float & play sound) -->
+          <img id="cfg-balloons" class="balloons-graphic interactive-graphic" src="assets/stickers/balloons-hand.svg" alt="Balloons in hand" title="Tap balloons to float!">
+
+          <!-- Center Cutout Photo & Interactive Card -->
+          <div class="cutout-wrapper" id="cutout-wrapper">
+            <!-- Wavy blue outline SVG wrapper with animated marquee stroke -->
+            <svg class="cutout-outline-svg" viewBox="0 0 220 270" fill="none">
+              <path class="wavy-animated-path" d="M 15 35 Q 35 15 70 20 Q 110 10 150 20 Q 195 15 205 45 Q 215 90 210 140 Q 215 190 200 235 Q 160 260 110 255 Q 60 260 20 235 Q 5 185 10 130 Q 5 80 15 35 Z" 
+                    stroke="#5b21b6" stroke-width="4.5" stroke-dasharray="10 8" fill="rgba(255, 255, 255, 0.5)"/>
+            </svg>
+
+            <!-- Floating Love Message Bubble above the photo -->
+            <div class="photo-love-bubble" id="photo-love-bubble">
+              Tap me! (˶˃ ᵕ ˂˶) 💕
+            </div>
+
+            <!-- Double-Tap Glowing Big Heart Overlay -->
+            <div class="double-tap-heart-icon" id="double-tap-heart">💖</div>
+
+            <!-- Interactive Birthday Girl Photo Frame with 3D tilt & tap pulse -->
+            <div class="photo-polaroid-frame" id="couple-photo-frame" title="Tap to celebrate, double-tap for love, or wiggle my party hat!">
+              <img id="cfg-cutout-photo" class="cutout-img" src="assets/photos/cutout.png?v=4" alt="Birthday Girl Photo">
+              <span class="photo-tap-hint">tap me! ✨</span>
+            </div>
+
+            <!-- Purple star party hat perched on the birthday girl -->
+            <img id="cfg-party-hat" class="party-hat-overlay hat-left interactive-hat" src="assets/stickers/party-hat-purple.svg" alt="Party Hat" title="Tap hat to wiggle or tilt!">
+          </div>
+
+          <!-- Cute Cat with Wrapped Tulip Bouquet in bottom-right corner -->
+          <img id="cfg-birthday-cat" class="birthday-cat-corner" src="assets/stickers/cat-tulip-bouquet.png" alt="Cute Cat with Tulip Bouquet" title="Tap me! 🌷💖">
+
+          <!-- Right-side Next Link in cursive script matching reference video -->
+          <button class="nav-link screen3-next-link" data-goto="4" title="Go to next screen">next</button>
+        </div>
+
+        <!-- Ransom-Note / Cut-Out-Letters Style -->
+        <div class="ransom-note-container" id="ransom-note-box">
+          <div class="ransom-row">
+            <div id="ransom-word-1" class="ransom-word-group"></div>
+          </div>
+          <div class="ransom-row">
+            <div id="ransom-word-2" class="ransom-word-group"></div>
+          </div>
+        </div>
+
+        <p class="birthday-subtitle" id="cfg-birthday-subtitle">
+          To the brightest light in my world ✨
+        </p>
+
+        <img id="cfg-birthday-cat-left" class="birthday-cat-bottom-left" src="assets/stickers/cat-bouquets.png" alt="Cute Cat with Bouquets" title="Tap me! 💐💖">
+
+        <div class="screen-nav-bar">
+          <button class="nav-link prev-link" data-goto="2">← back</button>
+          <button class="nav-link next-link" data-goto="4">next →</button>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           SCREEN 4: BLOW AND MAKE A WISH
+           ================================================================= -->
+      <section id="screen-wish" class="screen bg-blush-hearts" data-screen="4">
+        <div class="wish-card">
+          <!-- Curved Arched Text using SVG TextPath -->
+          <svg class="curved-text-svg" viewBox="0 0 320 80">
+            <path id="arch-curve" d="M 20 65 Q 160 5 300 65" fill="none" />
+            <text>
+              <textPath href="#arch-curve" startOffset="50%" class="curved-text-path">
+                blow and make a wish
+              </textPath>
+            </text>
+          </svg>
+
+          <!-- Cake scene with interactive candle flame -->
+          <div class="cake-scene-container">
+            <img id="cfg-cake" class="cake-img" src="assets/stickers/cake.svg" alt="Birthday Cake">
+            
+            <!-- Interactive Candle Flame -->
+            <div class="interactive-flame-wrapper" id="candle-flame-target" title="Tap or blow to extinguish!">
+              <div class="flame-element" id="candle-flame"></div>
+              <div class="smoke-puff" id="smoke-puff"></div>
+            </div>
+          </div>
+
+          <div class="wish-instructions" id="cfg-wish-instructions">
+            Make a wish and blow into your mic or tap the candle! 🎂🧁 (｡•̀ᴗ-)✧
+          </div>
+
+          <div class="mic-status-pill" id="mic-status-indicator">
+            <span>🎙️ Listening for your wish... 彡☆</span>
+          </div>
+
+          <!-- Big Cute Cat with Flower Bouquets below the cake -->
+          <img id="cfg-wish-cat" class="wish-cat-below" src="assets/stickers/cat-bouquets.png" alt="Cute Cat with Bouquets" title="Tap me! 💐💖">
+        </div>
+
+        <div class="screen-nav-bar">
+          <button class="nav-link prev-link" data-goto="3">← back</button>
+          <button class="nav-link next-link" data-goto="5">next →</button>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           SCREEN 5: "SELECT ANY GIFT"
+           ================================================================= -->
+      <section id="screen-gifts" class="screen bg-lilac-stars" data-screen="5">
+        <div class="gift-panel-wrapper">
+          <!-- Yellow Ribbon Banner at Top -->
+          <div class="ribbon-banner">
+            <span class="ribbon-banner-text" id="cfg-gift-banner">select any gift</span>
+          </div>
+
+          <p style="font-family: var(--font-handwritten); font-size: 20px; color: #4b5563; margin-top: 6px;" id="cfg-gift-sub">
+            Pick a box to unwrap your special treat!
+          </p>
+
+          <!-- 3 Red Gift Boxes -->
+          <div class="gift-boxes-container" id="gift-boxes-row">
+            <!-- Injected dynamically from config -->
+          </div>
+
+          <!-- Revealed Bonus Message -->
+          <div class="gift-reveal-card" id="gift-reveal-message"></div>
+        </div>
+
+        <div class="screen-nav-bar">
+          <button class="nav-link prev-link" data-goto="4">← back</button>
+          <button class="nav-link next-link" data-goto="6">next →</button>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           SCREEN 6: CALENDAR - "IT'S YOUR DAY" (Pink Watercolor November 2026)
+           ================================================================= -->
+      <section id="screen-calendar" class="screen bg-blush-hearts" data-screen="6">
+        <!-- Tilted Cream Sticky Note -->
+        <div class="sticky-note" id="cfg-calendar-sticky">
+          it's your dayyy
+        </div>
+
+        <!-- Pink Watercolor Splash Calendar Card -->
+        <div class="calendar-card calendar-watercolor-card">
+          <!-- Organic Pink Watercolor Splash SVG Backdrop -->
+          <svg class="cal-watercolor-bg" viewBox="0 0 360 360" fill="none" aria-hidden="true">
+            <path d="M58 58 Q110 28 185 40 Q260 22 308 62 Q342 105 326 168 Q346 232 308 286 Q256 332 178 322 Q102 336 52 292 Q18 238 34 176 Q14 108 58 58Z" fill="#fbcfe8" opacity="0.72"/>
+            <path d="M72 48 Q135 18 205 34 Q275 18 318 74 Q348 128 320 192 Q336 254 288 298 Q228 338 156 318 Q84 334 46 278 Q22 216 42 154 Q26 90 72 48Z" fill="#fce7f3" opacity="0.58"/>
+            <path d="M46 82 Q96 42 176 52 Q248 36 298 78 Q334 126 316 196 Q332 252 292 290 Q232 324 168 312 Q98 324 54 274 Q26 218 44 152 Q24 112 46 82Z" fill="#f9a8d4" opacity="0.28"/>
+          </svg>
+
+          <div class="calendar-month-header">
+            <div class="calendar-month-name" id="cfg-calendar-month">November</div>
+            <div class="calendar-year-label">2026</div>
+          </div>
+
+          <div class="calendar-weekdays">
+            <span>S</span><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span>
+          </div>
+          <div class="calendar-days-grid" id="calendar-days-grid">
+            <!-- Injected via JavaScript based on config date -->
+          </div>
+
+          <!-- Cute Pink Bow Accent at Bottom-Right -->
+          <svg class="cal-pink-bow-accent" viewBox="0 0 110 75" fill="none" aria-hidden="true">
+            <path d="M54 34 C30 12 10 22 14 40 C18 56 42 46 54 38Z" fill="#f472b6" stroke="#9d174d" stroke-width="2"/>
+            <path d="M56 34 C80 12 100 22 96 40 C92 56 68 46 56 38Z" fill="#f472b6" stroke="#9d174d" stroke-width="2"/>
+            <path d="M50 38 L34 68 L48 64 L54 42Z" fill="#f9a8d4" stroke="#9d174d" stroke-width="1.8"/>
+            <path d="M60 38 L76 68 L62 64 L56 42Z" fill="#f9a8d4" stroke="#9d174d" stroke-width="1.8"/>
+            <ellipse cx="55" cy="36" rx="7" ry="6" fill="#ec4899" stroke="#9d174d" stroke-width="2"/>
+          </svg>
+        </div>
+
+        <!-- Accents: Chibi Couple Sticker & Bigger Couple Photo -->
+        <div class="calendar-accents-row">
+          <div class="calendar-stickers-left">
+            <img id="cfg-calendar-chibi" class="calendar-chibi-sticker" src="assets/stickers/couple-chibi.png" alt="Cute Couple" title="Tap us! 💖">
+          </div>
+          
+          <div class="calendar-big-photo-card" id="calendar-big-photo-card" title="Tap to view! 💕">
+            <div class="calendar-big-photo-inner">
+              <img src="assets/photos/calendar-couple.jpg" alt="Us Together">
+            </div>
+          </div>
+        </div>
+
+        <div class="screen-nav-bar">
+          <button class="nav-link prev-link" data-goto="5">← back</button>
+          <button class="nav-link next-link" data-goto="5">gifts 🎁</button>
+        </div>
+
+        <!-- Full-Screen "Happy Birthday my love" 3-Photo Collage (Opens on Date 28 Click) -->
+        <div class="bday-collage-fullscreen" id="bday-collage-overlay">
+          <button type="button" class="cal-fullscreen-close" id="collage-close-btn">✕ close</button>
+
+          <div class="collage-photo-slot collage-slot-1" data-caption="My favorite memory with you 💖">
+            <img id="cfg-collage-photo-1" src="assets/photos/photo1.jpg" alt="Memory 1">
+          </div>
+          <div class="collage-photo-slot collage-slot-2" data-caption="Every moment with you is magic ✨">
+            <img id="cfg-collage-photo-2" src="assets/photos/photo2.jpg?v=2" alt="Memory 2">
+          </div>
+          <div class="collage-photo-slot collage-slot-3" data-caption="Forever grateful for you 🌸💕">
+            <img id="cfg-collage-photo-3" src="assets/photos/photo3.jpg" alt="Memory 3">
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           SCREEN 7: ENVELOPE (Floral Ribbon Wax Seal + Popping Bear & Bunny)
+           ================================================================= -->
+      <section id="screen-envelope" class="screen bg-envelope-cream" data-screen="7">
+        <div class="envelope-stage-center">
+          <div class="envelope-hero-header">
+            <div class="env-kicker">a little something ✦</div>
+            <h2 class="env-heading">
+              There’s<br>something <span class="env-heading-pink">for you</span>
+            </h2>
+            <p class="env-subtext">A tiny birthday surprise, made just for you.</p>
+          </div>
+
+          <div class="envelope-scene-wrap">
+            <div class="envelope-wrapper" id="envelope-trigger">
+              <!-- Sliding Polka-Dot Card inside Envelope -->
+              <div class="envelope-letter-peek">
+                <div class="polka-card-for">for</div>
+                <div class="polka-card-name" id="cfg-envelope-name">My Love</div>
+                <div class="polka-card-stars">✦ ✨ 💖 ✨ ✦</div>
+              </div>
+
+              <!-- Envelope Body with Floral Sprigs on Side Flaps -->
+              <svg class="envelope-pocket-svg" viewBox="0 0 320 220" preserveAspectRatio="none">
+                <defs>
+                  <linearGradient id="envCream" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#faeed7"/>
+                    <stop offset="100%" stop-color="#ecd5b0"/>
+                  </linearGradient>
+                  <linearGradient id="envSide" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#f7e8cc"/>
+                    <stop offset="100%" stop-color="#e8cea4"/>
+                  </linearGradient>
+                </defs>
+                <polygon points="0,0 160,112 0,220" fill="url(#envSide)" stroke="#d9bc8c" stroke-width="1.5"/>
+                <polygon points="320,0 160,112 320,220" fill="url(#envSide)" stroke="#d9bc8c" stroke-width="1.5"/>
+                <polygon points="0,220 160,104 320,220" fill="url(#envCream)" stroke="#d9bc8c" stroke-width="1.5"/>
+
+                <!-- Left flap floral sprig & heart -->
+                <g transform="translate(18, 92) rotate(-8)">
+                  <path d="M18 52 Q20 26 14 4" stroke="#7c8b6f" stroke-width="1.8" fill="none"/>
+                  <ellipse cx="11" cy="34" rx="5" ry="2.5" transform="rotate(-35 11 34)" fill="#8ea17e"/>
+                  <ellipse cx="22" cy="24" rx="5" ry="2.5" transform="rotate(30 22 24)" fill="#8ea17e"/>
+                  <circle cx="14" cy="4" r="4.5" fill="#f48fb1"/>
+                  <circle cx="24" cy="14" r="4" fill="#f8bbd0"/>
+                  <path d="M8 10 C4 6 0 8 2 12 C4 16 8 18 8 18 C8 18 12 16 14 12 C16 8 12 6 8 10Z" fill="#f06292"/>
+                </g>
+
+                <!-- Right flap floral sprig & heart -->
+                <g transform="translate(262, 86) rotate(8)">
+                  <path d="M18 52 Q16 26 22 4" stroke="#7c8b6f" stroke-width="1.8" fill="none"/>
+                  <ellipse cx="13" cy="24" rx="5" ry="2.5" transform="rotate(-30 13 24)" fill="#8ea17e"/>
+                  <ellipse cx="24" cy="34" rx="5" ry="2.5" transform="rotate(35 24 34)" fill="#8ea17e"/>
+                  <circle cx="22" cy="4" r="4.5" fill="#f48fb1"/>
+                  <circle cx="12" cy="14" r="4" fill="#f8bbd0"/>
+                  <path d="M24 8 C20 4 16 6 18 10 C20 14 24 16 24 16 C24 16 28 14 30 10 C32 6 28 4 24 8Z" fill="#f06292"/>
+                </g>
+              </svg>
+
+              <!-- 3D Top Flap -->
+              <div class="envelope-top-flap">
+                <svg viewBox="0 0 320 135" preserveAspectRatio="none">
+                  <polygon points="0,0 160,124 320,0" fill="#fbf0da" stroke="#d9bc8c" stroke-width="1.8"/>
+                </svg>
+              </div>
+
+              <!-- Lavender Sprigs + Lilac Bow + Pink Heart Wax Seal -->
+              <div class="wax-seal-container" id="wax-seal-btn" title="Tap to open!">
+                <svg class="wax-floral-bow-svg" viewBox="0 0 140 150" fill="none">
+                  <!-- Dried wheat & lavender sprigs behind seal -->
+                  <path d="M68 74 Q58 34 48 8" stroke="#7c8b6f" stroke-width="2" stroke-linecap="round"/>
+                  <path d="M72 74 Q74 34 78 6" stroke="#8d7b5c" stroke-width="1.8" stroke-linecap="round"/>
+                  <path d="M74 74 Q86 38 96 14" stroke="#8d7b5c" stroke-width="1.8" stroke-linecap="round"/>
+                  <!-- Lavender buds -->
+                  <ellipse cx="48" cy="12" rx="4" ry="6" fill="#9c78c8"/>
+                  <ellipse cx="45" cy="22" rx="4.2" ry="5.5" fill="#8b66ba"/>
+                  <ellipse cx="52" cy="28" rx="4" ry="5.5" fill="#ab87d6"/>
+                  <ellipse cx="55" cy="38" rx="3.8" ry="5" fill="#9c78c8"/>
+                  <ellipse cx="62" cy="18" rx="3.5" ry="5" fill="#ab87d6"/>
+                  <ellipse cx="64" cy="29" rx="3.5" ry="5" fill="#8b66ba"/>
+                  <!-- Wheat / baby's breath -->
+                  <circle cx="78" cy="10" r="3" fill="#d4b483"/>
+                  <circle cx="82" cy="18" r="2.8" fill="#e0c59a"/>
+                  <circle cx="96" cy="16" r="3" fill="#d4b483"/>
+                  <circle cx="92" cy="26" r="2.8" fill="#e0c59a"/>
+                  <circle cx="87" cy="36" r="2.6" fill="#d4b483"/>
+
+                  <!-- Lilac Satin Bow -->
+                  <path d="M68 78 C42 62 22 72 28 88 C34 102 58 92 68 84Z" fill="#b794d6" stroke="#8e69b2" stroke-width="1.5"/>
+                  <path d="M72 78 C98 62 118 72 112 88 C106 102 82 92 72 84Z" fill="#b794d6" stroke="#8e69b2" stroke-width="1.5"/>
+                  <path d="M64 84 L44 134 L58 130 L68 90Z" fill="#c7a8e3" stroke="#8e69b2" stroke-width="1.4"/>
+                  <path d="M76 84 L96 134 L82 130 L72 90Z" fill="#c7a8e3" stroke="#8e69b2" stroke-width="1.4"/>
+
+                  <!-- Pink Heart Wax Seal -->
+                  <circle cx="70" cy="78" r="22" fill="#e85b7c" stroke="#c83d5e" stroke-width="2"/>
+                  <circle cx="70" cy="78" r="17" fill="#f06e8c" stroke="#d94b6c" stroke-width="1.2"/>
+                  <path d="M70 88 C62 82 58 76 62 71 C65 68 68.5 70 70 73 C71.5 70 75 68 78 71 C82 76 78 82 70 88Z" fill="#ffd1dc" stroke="#c83d5e" stroke-width="1.2"/>
+                </svg>
+              </div>
+            </div>
+          </div>
+
+          <button type="button" class="open-surprise-pill" id="open-surprise-btn">
+            <span class="pill-heart-dot">🤍</span>
+            <span>Open your surprise ✨</span>
+          </button>
+        </div>
+
+        <div class="screen-nav-bar">
+          <button class="nav-link prev-link" data-goto="5">← back</button>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           SCREEN 8: LOVE LETTER
+           ================================================================= -->
+      <section id="screen-letter" class="screen bg-blush-hearts" data-screen="8">
+        <div class="letter-scene-container">
+          <!-- Polaroid Photo on Pink Gingham Checkered Frame -->
+          <div class="gingham-photo-card">
+            <img id="cfg-letter-photo" src="assets/photos/photo4.jpg?v=2" alt="Our Special Photo">
+            <img id="cfg-bow-sticker" class="bow-sticker-corner" src="assets/stickers/ribbon-bow.svg" alt="Ribbon Bow">
+          </div>
+
+          <!-- Parchment Letter with Handwritten Red Typewriter Effect -->
+          <div class="parchment-letter">
+            <div id="typewriter-content" class="typewriter-text"></div>
+            <span class="typewriter-cursor" id="typewriter-cursor"></span>
+          </div>
+        </div>
+
+        <div class="screen-nav-bar">
+          <button class="nav-link prev-link" data-goto="5">← back</button>
+          <button class="nav-link next-link" data-goto="5">gifts 🎁</button>
+        </div>
+
+        <!-- Full-Screen "Happy Birthday my love" 3-Photo Collage (Opens on Date 28 Click) -->
+        <div class="bday-collage-fullscreen" id="bday-collage-overlay">
+          <button type="button" class="cal-fullscreen-close" id="collage-close-btn">✕ close</button>
+
+          <div class="collage-photo-slot collage-slot-1" data-caption="My favorite memory with you 💖">
+            <img id="cfg-collage-photo-1" src="assets/photos/photo1.jpg" alt="Memory 1">
+          </div>
+          <div class="collage-photo-slot collage-slot-2" data-caption="Every moment with you is magic ✨">
+            <img id="cfg-collage-photo-2" src="assets/photos/photo2.jpg?v=2" alt="Memory 2">
+          </div>
+          <div class="collage-photo-slot collage-slot-3" data-caption="Forever grateful for you 🌸💕">
+            <img id="cfg-collage-photo-3" src="assets/photos/photo3.jpg" alt="Memory 3">
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           SCREEN 9: "MUSEUM OF US" GALLERY
+           ================================================================= -->
+      <section id="screen-gallery" class="screen bg-blush-hearts" data-screen="9">
+        <div class="gallery-title-wrapper">
+          <h1 class="gallery-title-main">
+            <span class="museum-script">museum</span>
+            <span class="of-us-red">of US</span>
+          </h1>
+          <div class="gallery-mini-envelope-wrap">
+            <img src="assets/stickers/envelope-mini.svg" class="gallery-mini-envelope" alt="Envelope">
+          </div>
+        </div>
+
+        <!-- Drifting Polaroids Grid -->
+        <div class="gallery-scatter-container" id="gallery-polaroids-grid">
+          <!-- Injected via JavaScript from config photos array -->
+        </div>
+
+        <!-- Closing Love Message & Replay -->
+        <div class="gallery-closing-box">
+          <div class="gallery-stickers-duo">
+            <img class="gallery-cute-sticker" data-burst="🎂,🌹,💖" src="assets/stickers/cat-cake-roses.png" alt="Cute Kitten with Cake" title="Tap me! 🎂">
+            <img class="gallery-cute-sticker" data-burst="😘,💖,💕" src="assets/stickers/couple-hug.png" alt="Cute Couple Hug" title="Tap me! 😘">
+            <img class="gallery-cute-sticker" data-burst="🥰,✨,🌸" src="assets/stickers/couple-pat.png" alt="Cute Couple Pat" title="Tap me! 🥰">
+          </div>
+          <p class="closing-love-text" id="cfg-closing-message">
+            Happy Birthday, my soulmate! 💑🍥 Every moment with you is magical 🎀. I'm SO lucky to have you in my life! Wishing you endless love, joy, and happiness today and always! 💗
+          </p>
+          <button class="replay-btn" id="btn-replay">
+            <span id="cfg-replay-text">Experience Again ↺</span>
+          </button>
+        </div>
+
+        <div class="screen-nav-bar">
+          <button class="nav-link prev-link" data-goto="5">← back</button>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Fullscreen Lightbox Modal for Gallery Photos -->
+  <div class="lightbox-modal" id="photo-lightbox" role="dialog" aria-modal="true">
+    <div class="lightbox-content-card">
+      <button class="lightbox-close-btn" id="lightbox-close" aria-label="Close photo">✕</button>
+      <img id="lightbox-img" class="lightbox-img" src="" alt="Enlarged Memory">
+      <p id="lightbox-caption" class="lightbox-caption"></p>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="js/cute-stickers.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

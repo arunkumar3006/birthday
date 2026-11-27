@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 240" width="100%" height="100%">
+  <defs>
+    <pattern id="halftone" width="6" height="6" patternUnits="userSpaceOnUse">
+      <circle cx="3" cy="3" r="1.8" fill="#222" />
+    </pattern>
+    <filter id="shadow" x="-10%" y="-10%" width="130%" height="130%">
+      <feDropShadow dx="3" dy="5" stdDeviation="3" flood-opacity="0.15"/>
+    </filter>
+  </defs>
+  <g filter="url(#shadow)">
+    <!-- Cat Ears -->
+    <polygon points="50,110 30,50 80,85" fill="#fff" stroke="#111" stroke-width="4"/>
+    <polygon points="50,105 38,62 74,88" fill="#ffb6c1"/>
+    <polygon points="150,110 170,50 120,85" fill="#fff" stroke="#111" stroke-width="4"/>
+    <polygon points="150,105 162,62 126,88" fill="#ffb6c1"/>
+    
+    <!-- Cat Head -->
+    <ellipse cx="100" cy="140" rx="70" ry="60" fill="#f8f8f8" stroke="#111" stroke-width="4"/>
+    <!-- Halftone Texture Overlay -->
+    <ellipse cx="100" cy="140" rx="66" ry="56" fill="url(#halftone)" opacity="0.22"/>
+    
+    <!-- Cheeks & Snout -->
+    <circle cx="75" cy="155" r="14" fill="#ffc0cb" opacity="0.6"/>
+    <circle cx="125" cy="155" r="14" fill="#ffc0cb" opacity="0.6"/>
+    
+    <!-- Eyes -->
+    <ellipse cx="75" cy="135" rx="10" ry="12" fill="#111"/>
+    <circle cx="72" cy="131" r="3.5" fill="#fff"/>
+    <circle cx="77" cy="138" r="1.5" fill="#fff"/>
+    <ellipse cx="125" cy="135" rx="10" ry="12" fill="#111"/>
+    <circle cx="122" cy="131" r="3.5" fill="#fff"/>
+    <circle cx="127" cy="138" r="1.5" fill="#fff"/>
+    
+    <!-- Nose & Mouth -->
+    <polygon points="96,146 104,146 100,152" fill="#e75480"/>
+    <path d="M 94,154 Q 100,160 100,152 Q 100,160 106,154" fill="none" stroke="#111" stroke-width="2.5" stroke-linecap="round"/>
+    
+    <!-- Whiskers -->
+    <line x1="40" y1="145" x2="10" y2="140" stroke="#111" stroke-width="2.5" stroke-linecap="round"/>
+    <line x1="42" y1="155" x2="12" y2="158" stroke="#111" stroke-width="2.5" stroke-linecap="round"/>
+    <line x1="160" y1="145" x2="190" y2="140" stroke="#111" stroke-width="2.5" stroke-linecap="round"/>
+    <line x1="158" y1="155" x2="188" y2="158" stroke="#111" stroke-width="2.5" stroke-linecap="round"/>
+
+    <!-- Wizard Party Hat -->
+    <polygon points="100,10 60,100 140,100" fill="#4a3aff" stroke="#111" stroke-width="3.5"/>
+    <path d="M 90,40 L 92,45 L 97,45 L 93,48 L 95,53 L 90,50 L 85,53 L 87,48 L 83,45 L 88,45 Z" fill="#ffd700"/>
+    <path d="M 115,65 L 117,69 L 121,69 L 118,72 L 119,76 L 115,73 L 111,76 L 112,72 L 109,69 L 113,69 Z" fill="#ffe066"/>
+    <path d="M 82,75 L 84,79 L 88,79 L 85,82 L 86,86 L 82,83 L 78,86 L 79,82 L 76,79 L 80,79 Z" fill="#ffe066"/>
+    <ellipse cx="100" cy="100" rx="44" ry="8" fill="#ffe066" stroke="#111" stroke-width="2.5"/>
+    <circle cx="100" cy="10" r="10" fill="#ff4d4d" stroke="#111" stroke-width="2.5"/>
+  </g>
+</svg>

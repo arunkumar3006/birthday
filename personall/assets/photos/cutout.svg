@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 380" width="100%" height="100%">
+  <!-- Transparent cutout placeholder of happy couple / birthday girl -->
+  <defs>
+    <linearGradient id="cutout-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f472b6"/>
+      <stop offset="100%" stop-color="#c084fc"/>
+    </linearGradient>
+    <filter id="cutout-glow" x="-10%" y="-10%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#8b5cf6" flood-opacity="0.3"/>
+    </filter>
+  </defs>
+  <g filter="url(#cutout-glow)">
+    <!-- Stylized Silhouette / Illustration cutout -->
+    <ellipse cx="160" cy="340" rx="110" ry="80" fill="url(#cutout-grad)"/>
+    <circle cx="160" cy="180" r="75" fill="#fde047"/>
+    <!-- Cute portrait face -->
+    <ellipse cx="140" cy="175" rx="8" ry="10" fill="#1e1b4b"/>
+    <ellipse cx="180" cy="175" rx="8" ry="10" fill="#1e1b4b"/>
+    <circle cx="138" cy="172" r="2.5" fill="#fff"/>
+    <circle cx="178" cy="172" r="2.5" fill="#fff"/>
+    <!-- Rosy cheeks -->
+    <ellipse cx="125" cy="190" rx="10" ry="7" fill="#fb7185" opacity="0.6"/>
+    <ellipse cx="195" cy="190" rx="10" ry="7" fill="#fb7185" opacity="0.6"/>
+    <!-- Big joyful smile -->
+    <path d="M 144,195 Q 160,214 176,195" fill="none" stroke="#1e1b4b" stroke-width="3.5" stroke-linecap="round"/>
+    
+    <!-- Flowing Hair / Style -->
+    <path d="M 95,160 C 90,80 230,80 225,160 C 235,210 240,270 235,300 C 215,270 215,220 215,220 C 190,130 130,130 105,220 C 105,220 105,270 85,300 C 80,270 85,210 95,160 Z" fill="#475569"/>
+    
+    <!-- Red floral hairpin -->
+    <circle cx="115" cy="120" r="10" fill="#ef4444"/>
+    <circle cx="115" cy="120" r="4" fill="#fef08a"/>
+    <circle cx="106" cy="115" r="7" fill="#ef4444"/>
+    <circle cx="124" cy="115" r="7" fill="#ef4444"/>
+    <circle cx="110" cy="128" r="7" fill="#ef4444"/>
+    <circle cx="120" cy="128" r="7" fill="#ef4444"/>
+  </g>
+</svg>
